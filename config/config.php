@@ -117,4 +117,22 @@ return [
     */
     'scheduler_periodicity' => env('BANHAMMER_SCHEDULER_PERIODICITY', 'everyMinute'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Cloudflare Ban Enabled
+    |--------------------------------------------------------------------------
+    |
+    | Enables banning IP addresses in Cloudflare when an IP address is banned in
+    | the local banhammer ban table.  When the ban expires in your local ban table,
+    | banhammer will automatically unban the IP address in Cloudflare as well.
+    |
+    */
+    'cloudflare' => [
+        'enabled' => env('BANHAMMER_CLOUDFLARE_ENABLED', false),  //Enables cloudflare integration
+        'zone_id' => env('BANHAMMER_CLOUDFLARE_ZONE_ID', null), //Your Cloudflare Zone ID
+        'token' => env('BANHAMMER_CLOUDFLARE_TOKEN', null), //API Token for Cloudflare
+        'ruleset_id' => env('BANHAMMER_CLOUDFLARE_RULESET'), //Identifies a collection of rules in Cloudflare
+        'rule_id' => env('BANHAMMER_CLOUDFLARE_RULE'), //The specific rule (within ruleset_id) you want to assign banned IPs to in Cloudflare
+    ]
+
 ];

@@ -4,6 +4,8 @@ namespace Mchev\Banhammer;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Cache;
+use Mchev\Banhammer\Jobs\BanIpOnCloudflare;
+use Mchev\Banhammer\Jobs\UnBanIpOnCloudflare;
 
 class IP
 {
@@ -21,6 +23,12 @@ class IP
                     'metas' => count($metas) ? $metas : null,
                     'expired_at' => $date,
                 ]);
+
+                //If Cloudflare enabled, dispatch job to ban in cloudflare
+                if(config('ban.cloudflare.enabled') === true){
+                    BanIpOnCloudflare::dispatch($ip, $metas['status'] ?? "Laravel Banhammer Ban");
+                }
+
             }
         }
     }
@@ -31,6 +39,14 @@ class IP
         config('ban.model')::whereIn('ip', $ips)->delete();
         Cache::forget('banned-ips');
         Cache::forget('banned-ips-with-expiration');
+
+        //If Cloudflare enabled, dispatch job to unban in cloudflare
+        if(config('ban.cloudflare.enabled') === true){
+            foreach($ips as $bannedIpInfo){
+                UnBanIpOnCloudflare::dispatch($bannedIpInfo->ip);
+            }
+        }
+
     }
 
     public static function isBanned(string $ip): bool
