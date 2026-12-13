@@ -26,6 +26,7 @@ Banhammer allows you to ban any Eloquent model, IP addresses, and even entire co
 - [Advanced Topics](#-advanced-topics)
   - [Metas](#metas)
   - [UUIDs](#uuids)
+  - [Cloudflare](#cloudflare-integration)
   - [Upgrading](#upgrading-to-20-from-1x)
 - [Development](#-development)
 
@@ -68,6 +69,7 @@ $user->ban();
 - ✅ Middleware protection
 - ✅ Event system
 - ✅ Metadata support
+- ✅ Cloudflare IP ban/unban integration
 
 ---
 
@@ -437,6 +439,22 @@ To use UUIDs instead of auto-incrementing IDs:
    // config/ban.php
    'model' => \App\Models\Ban::class,
    ```
+
+---
+
+### Cloudflare Integration
+
+Fill in your Cloudflare env variables to have Cloudflare ban the IP when Banhammer adds a ban to the table.  When Banhammer unbans, Cloudflare will also unban as well.  Banning at the Cloudflare level prevents traffic from continuing to reach your server, saving resources and increasing security.
+
+```php
+    'cloudflare' => [
+        'enabled' => env('BANHAMMER_CLOUDFLARE_ENABLED', false),  //Enables cloudflare integration
+        'zone_id' => env('BANHAMMER_CLOUDFLARE_ZONE_ID', null), //Your Cloudflare Zone ID
+        'token' => env('BANHAMMER_CLOUDFLARE_TOKEN', null), //API Token for Cloudflare
+        'ruleset_id' => env('BANHAMMER_CLOUDFLARE_RULESET'), //Identifies a collection of rules in Cloudflare
+        'rule_id' => env('BANHAMMER_CLOUDFLARE_RULE'), //The specific rule (within ruleset_id) you want to assign banned IPs to in Cloudflare
+    ]
+```
 
 ---
 
