@@ -447,12 +447,13 @@ To use UUIDs instead of auto-incrementing IDs:
 Fill in your Cloudflare env variables to have Cloudflare ban the IP when Banhammer adds a ban to the table.  When Banhammer unbans, Cloudflare will also unban as well.  Banning at the Cloudflare level prevents traffic from continuing to reach your server, saving resources and increasing security.
 
 ```php
+    // config/ban.php
     'cloudflare' => [
-        'enabled' => env('BANHAMMER_CLOUDFLARE_ENABLED', false),  //Enables cloudflare integration
+        'enabled' => env('BANHAMMER_CLOUDFLARE_ENABLED', false),  //Enables Cloudflare integration
         'zone_id' => env('BANHAMMER_CLOUDFLARE_ZONE_ID', null), //Your Cloudflare Zone ID
         'token' => env('BANHAMMER_CLOUDFLARE_TOKEN', null), //API Token for Cloudflare
-        'ruleset_id' => env('BANHAMMER_CLOUDFLARE_RULESET'), //Identifies a collection of rules in Cloudflare
-        'rule_id' => env('BANHAMMER_CLOUDFLARE_RULE'), //The specific rule (within ruleset_id) you want to assign banned IPs to in Cloudflare
+        'ruleset_id' => env('BANHAMMER_CLOUDFLARE_RULESET', null), //Identifies a collection of rules in Cloudflare
+        'rule_id' => env('BANHAMMER_CLOUDFLARE_RULE', null), //The specific rule (within ruleset_id) you want to assign banned IPs to in Cloudflare
     ]
 ```
 
